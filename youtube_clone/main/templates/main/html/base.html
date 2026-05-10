@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+    
+    <style>
+ 
+       
+    </style>
+</head>
+<body>
+
+    <!-- LEFT NAVBAR -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+        <a href="#">Profile</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="main-container">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h3>Top Bar</h3>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            {% block content %}
+            <!-- Page content will go here -->
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>
