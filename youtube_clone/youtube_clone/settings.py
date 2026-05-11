@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     #custom apps
     'shorts',
     'main',
+    'home',
 
 
 ]
@@ -126,4 +127,4 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = 'main/static/'
