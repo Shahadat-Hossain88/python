@@ -2,7 +2,204 @@
 {% extends "main/html/base.html" %}
 {% load static %}
 
+{% block title %} Home Screen {% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet" href="{% static 'main/css/home/home.css' %}">
+    
+{% endblock%}
+
 {% block content %}
 <!-- Page content will go here -->
- <h1>Home Page</h1>
+<!-- TOP SECTION -->
+<div class="top-section">
+
+    {% for name in top_button_names %}
+
+        <button> {{name.title}}</button>
+
+    {% endfor %}
+
+
+</div>
+
+
+<!-- SCROLLABLE AREA -->
+<div class="scrollable-area">
+
+    <!-- RECENT VIDEOS -->
+    <div class="recent-videos-section">
+
+         {% for video in videos %}
+            <div class="video-card">
+                <div class="thumbnail-container">
+                    <img src="{{ video.thumbnail }}" alt="{{ video.title }}">
+                </div>
+                <div class="video-info">
+                    <div class="channel-logo">
+                        <img src="{{ video.channel.logo }}" alt="{{ video.channel.name }}">
+                    </div>
+                    <div class="video-meta">
+                        <h3 class="video-title">{{ video.title }}</h3>
+                        <p class="channel-name">{{ video.channel.name }}</p>
+                        <p class="video-description">
+                            {{ video.views_in_thousands }}k views . {{ video.days_since_upload }} days ago
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+         {% endfor %}
+
+    </div>
+
+
+    <!-- RECOMMENDED SHORTS -->
+    <div class="recommended-shorts">
+
+        <!-- TOP ROW -->
+        <div class="shorts-header">
+            <div class="shorts-title">
+                <div class="shorts-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         focusable="false"
+                         aria-hidden="true">
+                        <path d="m19.45,3.88c1.12,1.82.48,4.15-1.42,5.22l-1.32.74.94.41c1.36.58,2.27,1.85,2.35,3.27.08,1.43-.68,2.77-1.97,3.49l-8,4.47c-1.91,1.06-4.35.46-5.48-1.35-1.12-1.82-.48-4.15,1.42-5.22l1.33-.74-.94-.41c-1.36-.58-2.27-1.85-2.35-3.27-.08-1.43.68-2.77,1.97-3.49l8-4.47c1.91-1.06,4.35-.46,5.48,1.35Z" fill="#f03"></path>
+                        <path d="m10,15l5-3-5-3v6Z" fill="#fff"></path>
+                    </svg>
+                </div>
+                <span>Shorts</span>
+            </div>
+
+            <button class="dots-btn">
+                 <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     focusable="false"
+                     aria-hidden="true">
+                    <path d="M6 12a2 2 0 100-4 2 2 0 000 4Zm6 0a2 2 0 100-4 2 2 0 000 4Zm6 0a2 2 0 100-4 2 2 0 000 4Z"></path>
+                </svg>
+            </button>
+
+        </div>
+
+        <!-- SECOND ROW -->
+       <div class="shorts-videos">
+            {% for short_video in shorts %}
+
+                <div class="short-card">
+
+                    <div class="shorts-thumbnail">
+                        <img src="{{ short_video.thumbnail }}" alt="{{ short_video.title }}">
+                    </div>
+
+                    <div class="shorts-video-info">
+
+                        <div class="shorts-meta">
+                            <h4 class="shorts-video-title">
+                                {{ short_video.title }}
+                            </h4>
+
+                            <p class="shorts-views">
+                                {{ short_video.views_in_thousands }}k views
+                            </p>
+                        </div>
+
+                        <button class="shorts-dots-btn">
+                          <svg xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 24 24"
+                             focusable="false"
+                             aria-hidden="true">
+                            <path d="M12 4a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Z"></path>
+                        </svg>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+        </div>
+
+    </div>
+
+
+    <!-- PLAYLISTS -->
+    <div class="playlists-section">
+        <div class="shorts-title">
+                {{titles.2}}
+            </div>
+
+        <div class="playlist-card"></div>
+        <div class="playlist-card"></div>
+        <div class="playlist-card"></div>
+
+    </div>
+
+
+    <!-- RECOMMENDED SHORTS AGAIN -->
+    <div class="recommended-shorts">
+
+        <div class="shorts-header">
+
+            <div class="shorts-title">
+                Shorts
+            </div>
+
+            <button class="dots-btn">
+                ⋮
+            </button>
+
+        </div>
+
+        <div class="shorts-videos">
+    {% for short_video in shorts %}
+
+        <div class="short-card">
+
+                    <div class="shorts-thumbnail">
+                        <img src="{{ short_video.thumbnail }}" alt="{{ short_video.title }}">
+                    </div>
+
+                    <div class="shorts-video-info">
+
+                        <div class="shorts-meta">
+                            <h4 class="shorts-video-title">
+                                {{ short_video.title }}
+                            </h4>
+
+                            <p class="shorts-views">
+                                {{ short_video.views_count }}k views
+                            </p>
+                        </div>
+
+                        <button class="shorts-dots-btn">
+                            ⋮
+                        </button>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+        </div>
+
+    </div>
+
+
+    <!-- OTHER VIDEOS -->
+    <div class="other-videos">
+
+        <div class="video-card"></div>
+        <div class="video-card"></div>
+        <div class="video-card"></div>
+
+    </div>
+
+</div> 
+
+
+
+
 {% endblock %}

@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 from dotenv import load_dotenv
 import os
+import json
 
 
 load_dotenv()
@@ -48,6 +49,8 @@ INSTALLED_APPS = [
     'shorts',
     'main',
     'home',
+    'contents',
+    'accounts',
 
 
 ]
@@ -85,12 +88,7 @@ WSGI_APPLICATION = 'youtube_clone.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+DATABASES = json.loads(os.getenv('DATABASES'))
 
 
 # Password validation
@@ -110,7 +108,7 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
-
+AUTH_USER_MODEL = 'accounts.User'
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

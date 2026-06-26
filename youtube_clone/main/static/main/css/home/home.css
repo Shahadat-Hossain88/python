@@ -1,0 +1,486 @@
+/* =========================
+   TOP SECTION
+========================= */
+
+.top-section {
+    width: 100%;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    padding-left: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+
+    position: sticky;
+    top: 0;
+
+    background-color: white;
+    z-index: 100;
+}
+
+/* Hide scrollbar */
+.top-section::-webkit-scrollbar {
+    display: none;
+}
+
+/* Buttons */
+.top-section button {
+    border: none;
+    border-radius: 3px;
+
+    padding: 4px 10px;
+
+    background-color: #e0e0e0;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SCROLLABLE AREA
+========================= */
+
+.scrollable-area {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 4px;
+
+    overflow-y: auto;
+}
+
+
+/* All sibling sections */
+.scrollable-area > div {
+    padding-top: 4px;
+}
+
+
+/* =========================
+   RECENT VIDEOS
+========================= */
+
+.recent-videos-section {
+    display: flex;
+
+    justify-content: flex-start;
+
+    gap: 8px;
+
+    overflow-x: auto;
+
+    padding: 4px 0;
+}
+
+
+/*==================
+Video card
+ ====================*/
+.video-card {
+    width: 400px;
+    height: 350px;
+
+    flex: 0 0 400px;   /* fixed width */
+
+    padding: 10px;
+
+    border-radius: 8px;
+    /*border: 10px solid #dcdcdc;*/
+
+    background-color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        border-radius 0.25s ease,
+        transform 0.25s ease;
+}
+
+.video-card:hover {
+    background-color: #e8e8e8;
+
+    border-radius: 16px;
+
+   box-shadow: 0 6px 18px rgba(128, 128, 128, 0.35);
+    transform: translateY(-3px);
+
+}
+
+/* Top 80% */
+.thumbnail-container {
+    height: 80%;
+    width: 100%;
+
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    background-color: #ffffff;
+    display: block;
+}
+
+/* Bottom 20% */
+.video-info {
+    height: 20%;
+
+    display: flex;
+    align-items: flex-start;
+
+    padding-top: 8px;
+}
+
+.video-title {
+    font-size: 16px;
+    font-weight: 600;
+
+    margin: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.channel-name {
+    font-size: 14px;
+    color: #606060;
+
+    margin: 0;
+}
+
+.channel-logo {
+    width: 10%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.channel-logo img {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.video-meta {
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-left: 8px;
+}
+
+.video-description {
+    font-size: 13px;
+    color: #808080;
+
+    margin: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   PLAYLIST SECTION
+========================= */
+
+.playlists-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.playlist-card {
+    width: 600px;
+    height: 300px;
+
+    background-color: gray;
+
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+
+/* =========================
+   OTHER VIDEOS
+========================= */
+
+.other-videos {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* =========================
+   RECOMMENDED SHORTS
+========================= */
+
+.recommended-shorts {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Header Row */
+.shorts-header {
+    height: 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8px;
+}
+
+/* Left Side */
+.shorts-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* Shorts Logo */
+/* Logo */
+.shorts-logo {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shorts-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+/* Text */
+.shorts-title span {
+    display: inline-block;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* Triple Dots */
+/* Three-Dot Button */
+.dots-btn {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: transparent;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.dots-btn svg {
+    width: 24px;
+    height: 24px;
+
+    fill: #606060;
+
+    display: block;
+}
+
+.dots-btn:hover {
+    background-color: #e5e5e5;
+}
+
+/* Shorts Videos Row */
+.shorts-videos {
+    display: flex;
+    gap: 8px;
+
+    padding-top: 4px;
+
+    overflow-x: auto;
+}
+
+/* Short Card */
+.short-card {
+    width: 300px;
+    height: 500px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    border-radius: 8px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #dcdcdc;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        border-radius 0.25s ease,
+        transform 0.25s ease;
+}
+
+.short-card:hover {
+    background-color: #e8e8e8;
+
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(128, 128, 128, 0.35);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   Thumbnail Area (90%)
+========================= */
+
+.shorts-thumbnail {
+    width: 100%;
+    height: 85%;
+
+    overflow: hidden;
+    background-color: #ffffff;
+
+    transition:
+        background-color 0.25s ease,
+        border-radius 0.25s ease;
+}
+
+.shorts-thumbnail img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 8px;
+
+    display: block;
+}
+
+/* =========================
+   Info Area (10%)
+========================= */
+
+.shorts-video-info {
+    height: 15%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    padding-top: 8px;
+}
+
+/* Left Side - Title + Views */
+.shorts-meta {
+    flex: 1;
+
+    overflow: hidden;
+    padding-right: 8px;
+}
+
+.shorts-video-title {
+     margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;   /* Maximum 2 lines */
+    -webkit-box-orient: vertical;
+
+    text-overflow: ellipsis;
+
+    word-break: break-word;
+}
+
+.shorts-views {
+    margin: 4px 0 0 0;
+
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* Right Side - Three Dots */
+.shorts-dots-btn {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: transparent;
+
+    cursor: pointer;
+
+    transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+/* SVG size */
+.shorts-dots-btn svg {
+    width: 24px;
+    height: 24px;
+
+    fill: #606060;
+}
+
+/* Hover Effect */
+.shorts-dots-btn:hover {
+    background-color: #828080;
+}
+
